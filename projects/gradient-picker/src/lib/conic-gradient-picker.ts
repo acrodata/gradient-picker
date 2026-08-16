@@ -79,6 +79,8 @@ export class ConicGradientPicker implements ControlValueAccessor {
 
   @Output() valueChange = new EventEmitter<string>();
 
+  @Output() valueChangeComplete = new EventEmitter<string>();
+
   @Input({ transform: booleanAttribute }) disabled = false;
 
   conicGradient: ConicGradientResult = {
@@ -131,9 +133,18 @@ export class ConicGradientPicker implements ControlValueAccessor {
   }
 
   onGradientChange() {
+    this.onValueChange();
+    this.onValueChangeComplete();
+  }
+
+  onValueChange() {
     this._value = stringifyConicGradient(this.conicGradient);
-    this.valueChange.emit(this._value);
     this.onChange(this._value);
+    this.valueChange.emit(this._value);
+  }
+
+  onValueChangeComplete() {
+    this.valueChangeComplete.emit(this._value);
   }
 
   reverseStops() {

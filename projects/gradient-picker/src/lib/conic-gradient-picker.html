@@ -98,4 +98,8 @@
   </gradient-icon-button>
 </gradient-form-group>
 
-<gradient-stops [ngModel]="conicGradient.stops" (ngModelChange)="onGradientChange()" />
+<gradient-stops
+  [ngModel]="conicGradient.stops"
+  (ngModelChange)="onValueChange()"
+  (colorStopsChangeComplete)="onValueChangeComplete()"
+/>

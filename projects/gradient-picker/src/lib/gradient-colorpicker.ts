@@ -6,10 +6,12 @@ import {
   ChangeDetectorRef,
   Component,
   ElementRef,
+  EventEmitter,
   forwardRef,
   inject,
   Input,
   OnInit,
+  Output,
   ViewEncapsulation,
 } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -93,6 +95,8 @@ export class GradientColorpicker implements ControlValueAccessor {
 
   @Input() overlayOrigin: CdkOverlayOrigin | ElementRef | HTMLElement = this.elementRef;
 
+  @Output() valueChangeComplete = new EventEmitter<string>();
+
   isOpen = false;
 
   color = '';
@@ -120,8 +124,12 @@ export class GradientColorpicker implements ControlValueAccessor {
     this.cdr.markForCheck();
   }
 
-  onColorChange(color: string) {
+  onValueChange(color: string) {
     this.onChange(color);
+  }
+
+  onValueChangeComplete(color: string) {
+    this.valueChangeComplete.emit(color);
   }
 
   open() {

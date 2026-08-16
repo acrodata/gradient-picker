@@ -37,7 +37,8 @@
           <gradient-colorpicker
             #gc
             [(ngModel)]="stop.color"
-            (ngModelChange)="onStopColorChange(stop)"
+            (ngModelChange)="onColorChange()"
+            (valueChangeComplete)="onStopsChangeComplete()"
           />
         </div>
       </div>
@@ -81,9 +82,10 @@
             <gradient-colorpicker
               #gc
               [(ngModel)]="stop.color"
-              (ngModelChange)="onStopColorChange(stop)"
+              (ngModelChange)="onColorChange()"
+              (valueChangeComplete)="onStopsChangeComplete()"
             />
-            <input type="text" [(ngModel)]="stop.color" (change)="onStopColorChange(stop)" />
+            <input type="text" [(ngModel)]="stop.color" (change)="onColorInputChange()" />
           </gradient-input-field>
           <gradient-input-field class="gradient-stop-item-offset">
             <input
@@ -92,9 +94,9 @@
               [min]="0"
               [max]="stop.offset.unit === '%' ? 100 : null"
               [(ngModel)]="stop.offset.value"
-              (change)="onStopOffsetChange(stop)"
+              (change)="onOffsetChange(stop)"
             />
-            <select [(ngModel)]="stop.offset.unit" (change)="onStopOffsetChange(stop)">
+            <select [(ngModel)]="stop.offset.unit" (change)="onOffsetChange(stop)">
               <option value="%">%</option>
               <option value="px">px</option>
             </select>

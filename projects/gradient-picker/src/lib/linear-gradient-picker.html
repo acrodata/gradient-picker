@@ -75,4 +75,8 @@
   </gradient-icon-button>
 </gradient-form-group>
 
-<gradient-stops [ngModel]="linearGradient.stops" (ngModelChange)="onGradientChange()" />
+<gradient-stops
+  [ngModel]="linearGradient.stops"
+  (ngModelChange)="onValueChange()"
+  (colorStopsChangeComplete)="onValueChangeComplete()"
+/>

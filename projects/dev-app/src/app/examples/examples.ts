@@ -89,4 +89,8 @@ export class Examples {
   closeMenu() {
     this.isOpen.set(false);
   }
+
+  log(e: string) {
+    console.log(e);
+  }
 }

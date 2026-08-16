@@ -5,5 +5,9 @@
   (overlayOutsideClick)="close()"
   (detach)="close()"
 >
-  <color-picker [value]="color" (valueChange)="onColorChange($event)" />
+  <color-picker
+    [value]="color"
+    (valueChange)="onValueChange($event)"
+    (valueChangeComplete)="onValueChangeComplete($event)"
+  />
 </ng-template>

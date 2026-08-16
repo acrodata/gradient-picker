@@ -75,6 +75,8 @@ export class GradientStops implements ControlValueAccessor, OnChanges, AfterView
 
   @Output() colorStopsChange = new EventEmitter<ColorStop[]>();
 
+  @Output() colorStopsChangeComplete = new EventEmitter<ColorStop[]>();
+
   sliderColorStops: SliderColorStop[] = [];
 
   trackWidth = 0;
@@ -210,6 +212,7 @@ export class GradientStops implements ControlValueAccessor, OnChanges, AfterView
 
     this.getGradientColor();
     this.onStopsChange();
+    this.onStopsChangeComplete();
   }
 
   onDragMove(e: CdkDragMove, stop: SliderColorStop, index: number) {
@@ -232,6 +235,7 @@ export class GradientStops implements ControlValueAccessor, OnChanges, AfterView
     this.sliderColorStops.sort(this.sortFn);
     this.restoreFocus(`#gradient-colorpicker-toggle-${stop.id} button`);
     this.onStopsChange();
+    this.onStopsChangeComplete();
 
     this.isDragging = false;
     this.cdr.markForCheck();
@@ -254,12 +258,17 @@ export class GradientStops implements ControlValueAccessor, OnChanges, AfterView
     this.selectedStop = stop;
   }
 
-  onStopColorChange(stop: SliderColorStop) {
+  onColorChange() {
     this.getGradientColor();
     this.onStopsChange();
   }
 
-  onStopOffsetChange(stop: SliderColorStop) {
+  onColorInputChange() {
+    this.onColorChange();
+    this.onStopsChangeComplete();
+  }
+
+  onOffsetChange(stop: SliderColorStop) {
     stop.offset.value = Math.min(
       stop.offset.unit === '%' ? 100 : this.trackWidth,
       Math.max(0, stop.offset.value)
@@ -273,6 +282,7 @@ export class GradientStops implements ControlValueAccessor, OnChanges, AfterView
     this.restoreFocus(`#gradient-stop-item-offset-${stop.id}`);
     this.getGradientColor();
     this.onStopsChange();
+    this.onStopsChangeComplete();
   }
 
   onStopRemove(stop: SliderColorStop) {
@@ -282,6 +292,7 @@ export class GradientStops implements ControlValueAccessor, OnChanges, AfterView
     this.selectedStop = undefined;
     this.getGradientColor();
     this.onStopsChange();
+    this.onStopsChangeComplete();
   }
 
   onStopsChange() {
@@ -292,6 +303,10 @@ export class GradientStops implements ControlValueAccessor, OnChanges, AfterView
     this.colorStops.sort(this.sortFn);
     this.onChange(this.colorStops);
     this.colorStopsChange.emit(this.colorStops);
+  }
+
+  onStopsChangeComplete() {
+    this.colorStopsChangeComplete.emit(this.colorStops);
   }
 
   /** Move selected stop by arrow keys. */
@@ -319,6 +334,7 @@ export class GradientStops implements ControlValueAccessor, OnChanges, AfterView
     );
     this.getGradientColor(stops);
     this.onStopsChange();
+    this.onStopsChangeComplete();
   }
 
   /** Restoring focus to the selected stop after sorting. */

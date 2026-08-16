@@ -76,6 +76,8 @@ export class LinearGradientPicker implements ControlValueAccessor {
 
   @Output() valueChange = new EventEmitter<string>();
 
+  @Output() valueChangeComplete = new EventEmitter<string>();
+
   @Input({ transform: booleanAttribute }) disabled = false;
 
   linearGradient: LinearGradientResult = {
@@ -129,9 +131,18 @@ export class LinearGradientPicker implements ControlValueAccessor {
   }
 
   onGradientChange() {
+    this.onValueChange();
+    this.onValueChangeComplete();
+  }
+
+  onValueChange() {
     this._value = stringifyLinearGradient(this.linearGradient);
-    this.valueChange.emit(this._value);
     this.onChange(this._value);
+    this.valueChange.emit(this._value);
+  }
+
+  onValueChangeComplete() {
+    this.valueChangeComplete.emit(this._value);
   }
 
   reverseStops() {

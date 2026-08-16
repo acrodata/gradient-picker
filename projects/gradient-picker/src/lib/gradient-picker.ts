@@ -83,6 +83,8 @@ export class GradientPicker implements ControlValueAccessor {
 
   @Output() valueChange = new EventEmitter<string>();
 
+  @Output() valueChangeComplete = new EventEmitter<string>();
+
   @Input({ transform: booleanAttribute }) disabled = false;
 
   private onChange: (value: string) => void = () => {};
@@ -107,8 +109,12 @@ export class GradientPicker implements ControlValueAccessor {
 
   onValueChange() {
     this._value = this.gradient[this.type];
-    this.valueChange.emit(this._value);
     this.onChange(this._value);
+    this.valueChange.emit(this._value);
+  }
+
+  onValueChangeComplete() {
+    this.valueChangeComplete.emit(this._value);
   }
 
   onTypeChange() {
@@ -122,5 +128,6 @@ export class GradientPicker implements ControlValueAccessor {
     this.gradient[this.type] = stringifyGradient(result);
 
     this.onValueChange();
+    this.onValueChangeComplete();
   }
 }

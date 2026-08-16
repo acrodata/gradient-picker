@@ -1,6 +1,9 @@
 <h2>Gradient stops</h2>
 
-<gradient-stops [(colorStops)]="colorStops" (colorStopsChange)="onColorStopsChange($event)" />
+<gradient-stops
+  [(colorStops)]="colorStops"
+  (colorStopsChangeComplete)="onColorStopsChange($event)"
+/>
 
 <h2>Color picker</h2>
 
@@ -26,7 +29,7 @@
     (ngModelChange)="parseGradient($event)"
   ></textarea>
 
-  <gradient-picker [(ngModel)]="gradient" />
+  <gradient-picker [(ngModel)]="gradient" (valueChangeComplete)="log($event)" />
 
   <div class="gradient-preview" [style.background]="gradient()"></div>
 </div>
@@ -43,7 +46,7 @@
     (overlayOutsideClick)="closeMenu()"
     (detach)="closeMenu()"
   >
-    <gradient-picker [(ngModel)]="gradient" />
+    <gradient-picker [(ngModel)]="gradient" (valueChangeComplete)="log($event)" />
   </ng-template>
 </div>
 
@@ -58,7 +61,7 @@
 <div class="gradient-wrap">
   <textarea [(ngModel)]="linearGradient" [ngModelOptions]="{ updateOn: 'blur' }"></textarea>
 
-  <linear-gradient-picker [(ngModel)]="linearGradient" />
+  <linear-gradient-picker [(ngModel)]="linearGradient" (valueChangeComplete)="log($event)" />
 
   <div class="gradient-preview" [style.background]="linearGradient()"></div>
 </div>
@@ -74,7 +77,7 @@
 <div class="gradient-wrap">
   <textarea [(ngModel)]="radialGradient" [ngModelOptions]="{ updateOn: 'blur' }"></textarea>
 
-  <radial-gradient-picker [(ngModel)]="radialGradient" />
+  <radial-gradient-picker [(ngModel)]="radialGradient" (valueChangeComplete)="log($event)" />
 
   <div class="gradient-preview" [style.background]="radialGradient()"></div>
 </div>
@@ -90,7 +93,7 @@
 <div class="gradient-wrap">
   <textarea [(ngModel)]="conicGradient" [ngModelOptions]="{ updateOn: 'blur' }"></textarea>
 
-  <conic-gradient-picker [(ngModel)]="conicGradient" />
+  <conic-gradient-picker [(ngModel)]="conicGradient" (valueChangeComplete)="log($event)" />
 
   <div class="gradient-preview" [style.background]="conicGradient()"></div>
 </div>
