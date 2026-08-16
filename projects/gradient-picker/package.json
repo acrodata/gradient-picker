@@ -1,6 +1,6 @@
 {
   "name": "@acrodata/gradient-picker",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "description": "A powerful and beautiful gradient picker.",
   "publishConfig": {
     "access": "public"
@@ -27,7 +27,7 @@
     "@angular/forms": ">=17.0.0"
   },
   "dependencies": {
-    "@acrodata/color-picker": "^1.4.0",
+    "@acrodata/color-picker": "^1.5.0",
     "@acrodata/gradient-parser": "^1.1.0",
     "tslib": "^2.3.0"
   },
